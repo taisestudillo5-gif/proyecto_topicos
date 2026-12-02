@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análisis FODA | Bloquera MC</title>
+
+<style>
+:root {
+    --azul: #354b60;
+    --crema: #f7f3ef;
+    --verde: #708477;
+    --amarillo: #b99a37;
+    --celeste: #62819b;
+    --rojo: #ae3d25;
+    --texto: #3d4d5b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--crema);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+}
+
+/* ENCABEZADO */
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.mark {
+    width: 43px;
+    height: 40px;
+    border: 2px solid white;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.brand b {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.home-link {
+    background: #d9e1e6;
+    color: var(--azul);
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* TITULO */
+
+.title-bar {
+    background: var(--azul);
+    color: white;
+    text-align: center;
+    padding: 22px 10px;
+    margin-top: 0;
+}
+
+.title-bar h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+/* CONTENIDO */
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.7;
+    max-width: 850px;
+    margin: 0 auto 35px;
+    font-size: 16px;
+}
+
+/* DISEÑO FODA */
+
+.foda-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 340px 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+    min-height: 690px;
+    padding: 20px 0;
+}
+
+/* LINEAS CENTRALES */
+
+.foda-layout::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background: var(--azul);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+}
+
+.foda-layout::after {
+    content: "";
+    position: absolute;
+    height: 5px;
+    width: 100%;
+    background: var(--azul);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+}
+
+/* CUADRANTES */
+
+.section {
+    position: relative;
+    z-index: 2;
+    padding: 20px 15px;
+    background: var(--crema);
+}
+
+.section h2 {
+    font-size: 25px;
+    margin: 0 0 17px;
+    text-align: center;
+    color: var(--azul);
+}
+
+.section ul {
+    padding-left: 25px;
+    line-height: 1.55;
+    font-size: 17px;
+}
+
+.section li {
+    margin-bottom: 7px;
+}
+
+.fortalezas {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.oportunidades {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.debilidades {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.amenazas {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* CIRCULO CENTRAL */
+
+.center {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--verde) 0deg 90deg,
+        var(--amarillo) 90deg 180deg,
+        var(--celeste) 180deg 270deg,
+        var(--rojo) 270deg 360deg
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.circle::before {
+    content: "";
+    position: absolute;
+    width: 195px;
+    height: 195px;
+    background: var(--crema);
+    border: 5px solid #dedbd6;
+    border-radius: 50%;
+}
+
+.circle span {
+    position: relative;
+    z-index: 2;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+/* COLORES DE LOS APARTADOS */
+
+.fortalezas h2 {
+    color: var(--rojo);
+}
+
+.oportunidades h2 {
+    color: var(--verde);
+}
+
+.debilidades h2 {
+    color: var(--celeste);
+}
+
+.amenazas h2 {
+    color: var(--amarillo);
+}
+
+/* CAME */
+
+.came {
+    margin-top: 55px;
+    background: white;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.came h2 {
+    text-align: center;
+    color: var(--azul);
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.came-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.came-item {
+    padding: 20px;
+    border-left: 5px solid var(--verde);
+    background: #f5f5f2;
+}
+
+.came-item h3 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+.came-item p {
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* BOTON */
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.back:hover,
+.home-link:hover {
+    opacity: .85;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+
+    .foda-layout {
+        grid-template-columns: 1fr 260px 1fr;
+        gap: 10px;
+    }
+
+    .circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .circle::before {
+        width: 155px;
+        height: 155px;
+    }
+
+    .circle span {
+        font-size: 38px;
+    }
+
+    .section h2 {
+        font-size: 19px;
+    }
+
+    .section ul {
+        font-size: 14px;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .title-bar h1 {
+        font-size: 24px;
+    }
+
+    .foda-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-height: auto;
+    }
+
+    .foda-layout::before,
+    .foda-layout::after {
+        display: none;
+    }
+
+    .center {
+        order: -1;
+        padding: 20px;
+    }
+
+    .circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    .circle::before {
+        width: 140px;
+        height: 140px;
+    }
+
+    .section {
+        width: 100%;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .came-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .came {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a class="brand" href="index.html">
+        <span class="mark">MC</span>
+        <span>
+            <b>BLOCKS MC</b>
+            <small>CALIDAD QUE CONSTRUYE</small>
+        </span>
+    </a>
+
+    <a class="home-link" href="index.html">
+        🧱 Regresar
+    </a>
+
+</header>
+
+<div class="title-bar">
+  
+</div>
+
+<main>
+
+<center><h1>ANÁLISIS FODA</h1></center>
+
+    <section class="foda-layout">
+
+        <!-- FORTALEZAS -->
+
+        <div class="section fortalezas">
+
+            <h2>FORTALEZAS</h2>
+
+            <ul>
+              <li>Seis años de experiencia en el mercado local.</li> 
+              <li>Calidad de los blocks considerada superior a la de competidores locales.</li>
+              <li>Entregas puntuales. - Cercanía y atención al cliente.</li>
+              <li>Variedad de productos: block ligero y pesado, postes y lápidas.</li>
+              <li>Atención a clientes particulares, albañiles y ferreterías.</li>
+              <li>Ventas al mayoreo y menudeo. - Conocimiento del proceso de fabricación.</li>
+            </ul>
+
+        </div>
+
+        <!-- OPORTUNIDADES -->
+
+        <div class="section oportunidades">
+
+            <h2>OPORTUNIDADES</h2>
+
+            <ul>
+                <li>Posibilidad de captar nuevos clientes.</li>
+                <li>Posibilidad de ampliar la distribución a localidades cercanas.</li>
+                <li>Uso de redes sociales y otros medios de publicidad para dar a conocer los productos.</li>
+                <li>Posibilidad de atender diferentes volúmenes de compra mediante ventas al mayoreo y menudeo.</li>
+                <li>Posibilidad de fortalecer relaciones con ferreterías y trabajadores de la construcción.</li>
+                <li>Posible demanda relacionada con obras y actividades de construcción en la región.</li>
+            </ul>
+
+        </div>
+
+        <!-- CENTRO FODA -->
+
+        <div class="center">
+
+            <div class="circle">
+                <span>FODA</span>
+            </div>
+
+        </div>
+
+        <!-- DEBILIDADES -->
+
+        <div class="section debilidades">
+
+            <h2>DEBILIDADES</h2>
+
+            <ul>
+                <li>Rotación de personal.</li>
+                <li>Falta de publicidad.</li> 
+                <li>Poca presencia en redes sociales.</li>
+            </ul>
+
+        </div>
+
+        <!-- AMENAZAS -->
+
+        <div class="section amenazas">
+
+            <h2>AMENAZAS</h2>
+
+            <ul>
+                <li>Presencia de numerosas bloqueras en Yecapixtla.</li>
+                <li>Competencia entre proveedores que ofrecen productos similares.</li>
+                <li>Posibles aumentos en los precios del cemento y otros materiales.</li>
+                <li>Posibles incrementos en los costos de transporte y distribución.</li>
+                <li>Posible disminución de la actividad de construcción.</li>
+                <li>Competencia por precio y riesgo de que los clientes elijan otras opciones.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- ANALISIS CAME -->
+
+    <section class="came">
+
+        <h2>ANÁLISIS CAME</h2>
+
+        <p>
+            El análisis CAME complementa al FODA, ya que permite
+            establecer acciones para mejorar las condiciones de
+            Bloquera MC.
+        </p>
+
+        <div class="came-grid">
+
+            <div class="came-item">
+                <h3>C - Corregir debilidades</h3>
+                <p>
+                    Mejorar el control de inventarios, organizar
+                    las actividades de producción y establecer
+                    programas de mantenimiento preventivo.
+                </p>
+            </div>
+
+            <div class="came-item">
+                <h3>A - Afrontar amenazas</h3>
+                <p>
+                    Comparar precios de proveedores, controlar
+                    los costos de fabricación y mantener una
+                    buena relación con los clientes.
+                </p>
+            </div>
+
+            <div class="came-item">
+                <h3>M - Mantener fortalezas</h3>
+                <p>
+                    Conservar la calidad de los productos,
+                    mantener la variedad de materiales y
+                    mejorar continuamente los procesos.
+                </p>
+            </div>
+
+            <div class="came-item">
+                <h3>E - Explotar oportunidades</h3>
+                <p>
+                    Buscar nuevos mercados, atraer distribuidores,
+                    incorporar tecnología y ampliar la oferta
+                    de productos de concreto.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+</main>
+
+<footer>
+    Bloquera MC · Análisis FODA / CAME
+</footer>
+
+</body>
+</html>

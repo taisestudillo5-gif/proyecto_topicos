@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloquera MC | Perspectiva de Procesos Internos</title>
+  <style>
+    :root {
+      --green: #55b96b;
+      --green-dark: #2d8145;
+      --brown: #80695e;
+      --paper: #f2eee8;
+      --ink: #26332b;
+      --orange-header: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); font-family: Arial, Helvetica, sans-serif; color: var(--ink); }
+    header { background: var(--brown); color: #fff; padding: 14px 5%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
+    .mark { width: 45px; height: 40px; border: 2px solid white; border-radius: 5px; display: grid; place-items: center; font-weight: bold; }
+    .brand b { font-size: 22px; letter-spacing: 1px; }
+    .brand small { display: block; font-size: 10px; letter-spacing: 2px; margin-top: 3px; }
+    .home-link { color: #183b23; background: var(--green); text-decoration: none; padding: 11px 16px; border-radius: 6px; font-weight: bold; }
+    main { max-width: 1120px; margin: 28px auto; padding: 0 18px; }
+    .panel { background: white; border-radius: 12px; padding: clamp(22px, 4vw, 42px); box-shadow: 0 5px 20px #00000012; }
+    .table-responsive { width: 100%; overflow-x: auto; }
+    .kpi-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    .kpi-header { background: var(--orange-header); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 16px; border-radius: 6px 6px 0 0; }
+    .kpi-table th { background: #f8fafc; color: #334155; padding: 12px; text-align: center; border: 1px solid #e2e8f0; font-size: 13px; }
+    .kpi-table td { padding: 12px; border: 1px solid #e2e8f0; vertical-align: middle; }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 15px; font-weight: bold; font-size: 13px; text-align: center; }
+    .badge-verde { background-color: #e6f4ea; color: #137333; border: 1.5px solid #a8dab5; }
+    .badge-amarillo { background-color: #fef7e0; color: #b06000; border: 1.5px solid #fde293; }
+    .badge-rojo { background-color: #fce8e6; color: #c5221f; border: 1.5px solid #f5c2c7; }
+    .row-summary { background-color: #f8fafc; font-weight: bold; }
+    .text-center { text-align: center; }
+    .eval-box { display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .input-val { width: 90px; padding: 7px; text-align: center; border: 1.5px solid #cbd5e1; border-radius: 5px; font-weight: bold; font-size: 14px; color: #1e293b; }
+    .input-val:focus { border-color: var(--green-dark); outline: none; }
+    .enter-hint { display: block; color: #64748b; font-size: 10px; margin-top: 4px; }
+    footer { text-align: center; color: #777; font-size: 12px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <span class="mark">MC</span>
+      <span><b>BLOCKS MC</b><small>CALIDAD QUE CONSTRUYE</small></span>
+    </a>
+    <a class="home-link" href="cmi.html">🧱 Regresar a CMI</a>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="kpi-header">
+        <span>3. PERSPECTIVA DE PROCESOS INTERNOS</span>
+        <span style="font-size: 13px; font-weight: normal;">EFICIENCIA DE OPERACIÓN Y CALIDAD</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="kpi-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">OBJETIVO ESTRATÉGICO</th>
+              <th style="width: 25%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 10%;">META</th>
+              <th style="width: 18%;">VALOR ACTUAL</th>
+              <th style="width: 11%;">ACCIÓN PROPUESTA</th>
+              <th style="width: 8%;">ESTADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Estandarizar mezcla y curado para block superior.</td>
+              <td>Tasa de Blocks Defectuosos / Rotos (%)</td>
+              <td class="text-center">≤ 3.0%</td>
+              <td class="text-center">
+                <div class="eval-box">
+                  <input type="number" id="val1" class="input-val" value="2.1" step="0.1" onkeydown="if(event.key==='Enter'){event.preventDefault();evaluar1();}">
+                </div>
+                <span class="enter-hint"></span>
+              </td>
+              <td>Mantener estándares de mezcla</td>
+              <td class="text-center"><span id="badge1" class="badge badge-verde">Verde</span></td>
+            </tr>
+
+            <tr>
+              <td>Asegurar confirmación exacta de cantidades e itinerario.</td>
+              <td>Precisión en Confirmación de Pedidos (%)</td>
+              <td class="text-center">≥ 98.0%</td>
+              <td class="text-center">
+                <div class="eval-box">
+                  <input type="number" id="val2" class="input-val" value="95.0" step="0.1" onkeydown="if(event.key==='Enter'){event.preventDefault();evaluar2();}">
+                </div>
+                <span class="enter-hint"></span>
+              </td>
+              <td>Revisar bitácora antes de salida</td>
+              <td class="text-center"><span id="badge2" class="badge badge-amarillo">Amarillo</span></td>
+            </tr>
+
+            <tr>
+              <td>Cumplir con el calendario de publicaciones y promoción.</td>
+              <td>Cumplimiento de Publicaciones (%)</td>
+              <td class="text-center">≥ 90.0%</td>
+              <td class="text-center">
+                <div class="eval-box">
+                  <input type="number" id="val3" class="input-val" value="60.0" step="0.1" onkeydown="if(event.key==='Enter'){event.preventDefault();evaluar3();}">
+                </div>
+                <span class="enter-hint"></span>
+              </td>
+              <td>Asignar responsable de redes</td>
+              <td class="text-center"><span id="badge3" class="badge badge-rojo">Rojo</span></td>
+            </tr>
+
+            <tr class="row-summary">
+              <td colspan="2" class="text-center">PROMEDIO / DESEMPEÑO GLOBAL PROCESOS:</td>
+              <td class="text-center">Cumplimiento</td>
+              <td class="text-center"><strong id="promedioProcesos">87.9%</strong></td>
+              <td><strong>Mejorar Gestión Publicitaria</strong></td>
+              <td class="text-center"><span id="badgePromedio" class="badge badge-amarillo">Amarillo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Guarda el valor confirmado en el almacenamiento local del navegador.
+    function guardarValor(id) {
+      const valor = document.getElementById(id).value;
+      localStorage.setItem('bloqueraMC_' + id, valor);
+    }
+
+    function cargarValoresGuardados() {
+      ['val1', 'val2', 'val3'].forEach(id => {
+        const valorGuardado = localStorage.getItem('bloqueraMC_' + id);
+        if (valorGuardado !== null) {
+          document.getElementById(id).value = valorGuardado;
+        }
+      });
+    }
+
+    function calcularPromedioProcesos() {
+      const v1 = parseFloat(document.getElementById('val1').value);
+      const v2 = parseFloat(document.getElementById('val2').value);
+      const v3 = parseFloat(document.getElementById('val3').value);
+
+      if (![v1, v2, v3].every(Number.isFinite)) return;
+
+      // El primer KPI es mejor cuando el porcentaje de defectos es menor.
+      const c1 = v1 <= 3.0 ? 100 : (3.0 / v1) * 100;
+      // Los otros KPI se comparan con sus respectivas metas.
+      const c2 = Math.min((v2 / 98.0) * 100, 100);
+      const c3 = Math.min((v3 / 90.0) * 100, 100);
+
+      const promedio = (c1 + c2 + c3) / 3;
+      document.getElementById('promedioProcesos').innerText =
+        promedio.toFixed(1) + '%';
+
+      const badge = document.getElementById('badgePromedio');
+      if (promedio >= 100) {
+        badge.className = 'badge badge-verde';
+        badge.innerText = 'Verde';
+      } else if (promedio >= 85) {
+        badge.className = 'badge badge-amarillo';
+        badge.innerText = 'Amarillo';
+      } else {
+        badge.className = 'badge badge-rojo';
+        badge.innerText = 'Rojo';
+      }
+    }
+
+    function evaluar1() {
+      const v = parseFloat(document.getElementById('val1').value);
+      const b = document.getElementById('badge1');
+      if (!Number.isFinite(v)) return;
+
+      if (v <= 3.0) {
+        b.className = 'badge badge-verde';
+        b.innerText = 'Verde';
+      } else if (v <= 4.5) {
+        b.className = 'badge badge-amarillo';
+        b.innerText = 'Amarillo';
+      } else {
+        b.className = 'badge badge-rojo';
+        b.innerText = 'Rojo';
+      }
+
+      guardarValor('val1');
+      calcularPromedioProcesos();
+    }
+
+    function evaluar2() {
+      const v = parseFloat(document.getElementById('val2').value);
+      const b = document.getElementById('badge2');
+      if (!Number.isFinite(v)) return;
+
+      if (v >= 98.0) {
+        b.className = 'badge badge-verde';
+        b.innerText = 'Verde';
+      } else if (v >= 94.0) {
+        b.className = 'badge badge-amarillo';
+        b.innerText = 'Amarillo';
+      } else {
+        b.className = 'badge badge-rojo';
+        b.innerText = 'Rojo';
+      }
+
+      guardarValor('val2');
+      calcularPromedioProcesos();
+    }
+
+    function evaluar3() {
+      const v = parseFloat(document.getElementById('val3').value);
+      const b = document.getElementById('badge3');
+      if (!Number.isFinite(v)) return;
+
+      if (v >= 90.0) {
+        b.className = 'badge badge-verde';
+        b.innerText = 'Verde';
+      } else if (v >= 75.0) {
+        b.className = 'badge badge-amarillo';
+        b.innerText = 'Amarillo';
+      } else {
+        b.className = 'badge badge-rojo';
+        b.innerText = 'Rojo';
+      }
+
+      guardarValor('val3');
+      calcularPromedioProcesos();
+    }
+
+    // Recuperar los últimos valores guardados y actualizar los estados.
+    cargarValoresGuardados();
+    evaluar1();
+    evaluar2();
+    evaluar3();
+  </script>
+
+  <footer>Proyecto: Fábrica de Blocks "MC" — Cuadro de Mando Integral</footer>
+</body>
+</html>

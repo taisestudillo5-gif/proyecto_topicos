@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloquera MC | Perspectiva Financiera</title>
+  <style>
+    :root {
+      --green: #55b96b;
+      --green-dark: #2d8145;
+      --brown: #80695e;
+      --paper: #f2eee8;
+      --ink: #26332b;
+      --blue-header: #0070c0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); font-family: Arial, Helvetica, sans-serif; color: var(--ink); }
+    header { background: var(--brown); color: #fff; padding: 14px 5%; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; }
+    .mark { width: 45px; height: 40px; border: 2px solid white; border-radius: 5px; display: grid; place-items: center; font-weight: bold; }
+    .brand b { font-size: 22px; letter-spacing: 1px; }
+    .brand small { display: block; font-size: 10px; letter-spacing: 2px; margin-top: 3px; }
+    .home-link { color: #183b23; background: var(--green); text-decoration: none; padding: 11px 16px; border-radius: 6px; font-weight: bold; }
+    main { max-width: 1120px; margin: 28px auto; padding: 0 18px; }
+    .panel { background: white; border-radius: 12px; padding: clamp(22px, 4vw, 42px); box-shadow: 0 5px 20px #00000012; }
+    .table-responsive { width: 100%; overflow-x: auto; }
+    .kpi-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    .kpi-header { background: var(--blue-header); color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 16px; border-radius: 6px 6px 0 0; }
+    .kpi-table th { background: #f8fafc; color: #334155; padding: 12px; text-align: center; border: 1px solid #e2e8f0; font-size: 13px; }
+    .kpi-table td { padding: 12px; border: 1px solid #e2e8f0; vertical-align: middle; }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 15px; font-weight: bold; font-size: 13px; text-align: center; }
+    .badge-verde { background-color: #e6f4ea; color: #137333; border: 1.5px solid #a8dab5; }
+    .badge-amarillo { background-color: #fef7e0; color: #b06000; border: 1.5px solid #fde293; }
+    .badge-rojo { background-color: #fce8e6; color: #c5221f; border: 1.5px solid #f5c2c7; }
+    .row-summary { background-color: #f8fafc; font-weight: bold; }
+    .text-center { text-align: center; }
+    .input-val { width: 80px; padding: 6px; text-align: center; border: 1px solid #cbd5e1; border-radius: 4px; font-weight: bold; }
+    .save-hint { display: block; margin-top: 5px; color: #64748b; font-size: 11px; }
+    footer { text-align: center; color: #777; font-size: 12px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <span class="mark">MC</span>
+      <span><b>BLOCKS MC</b><small>CALIDAD QUE CONSTRUYE</small></span>
+    </a>
+    <a class="home-link" href="cmi.html">🧱 Regresar a CMI</a>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="kpi-header">
+        <span>1. PERSPECTIVA FINANCIERA</span>
+        <span style="font-size: 13px; font-weight: normal;">IMPACTO ECONÓMICO Y COSTOS</span>
+      </div>
+      <div class="table-responsive">
+        <table class="kpi-table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">OBJETIVO ESTRATÉGICO</th>
+              <th style="width: 25%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 10%;">META</th>
+              <th style="width: 17%;">VALOR ACTUAL</th>
+              <th style="width: 12%;">ACCIÓN PROPUESTA</th>
+              <th style="width: 8%;">ESTADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Controlar variación de costos de cemento y agregados.</td>
+              <td>Variación de Costos de Insumos (%)</td>
+              <td class="text-center">≤ 5.0%</td>
+              <td class="text-center">
+                <input type="number" id="val1" class="input-val" value="4.2" step="0.1" onkeydown="if(event.key==='Enter'){event.preventDefault();evaluar1();}">
+                <span class="save-hint"></span>
+              </td>
+              <td>Monitorear proveedores</td>
+              <td class="text-center"><span id="badge1" class="badge badge-verde">Verde</span></td>
+            </tr>
+            <tr>
+              <td>Optimizar el gasto en rutas de transporte y entrega.</td>
+              <td>Costo Promedio de Flete por Pedido ($)</td>
+              <td class="text-center">≤ $150.00</td>
+              <td class="text-center">
+                <input type="number" id="val2" class="input-val" value="165" step="1" onkeydown="if(event.key==='Enter'){event.preventDefault();evaluar2();}">
+                <span class="save-hint"></span>
+              </td>
+              <td>Consolidar rutas</td>
+              <td class="text-center"><span id="badge2" class="badge badge-amarillo">Amarillo</span></td>
+            </tr>
+            <tr>
+              <td>Mantener margen de ganancia en block ligero y pesado.</td>
+              <td>Margen de Utilidad Bruta (%)</td>
+              <td class="text-center">≥ 25.0%</td>
+              <td class="text-center">
+                <input type="number" id="val3" class="input-val" value="27.5" step="0.1" onkeydown="if(event.key==='Enter'){event.preventDefault();evaluar3();}">
+                <span class="save-hint"></span>
+              </td>
+              <td>Mantener estructura</td>
+              <td class="text-center"><span id="badge3" class="badge badge-verde">Verde</span></td>
+            </tr>
+            <tr class="row-summary">
+              <td colspan="2" class="text-center">PROMEDIO / DESEMPEÑO GLOBAL FINANCIERO:</td>
+              <td class="text-center">Cumplimiento</td>
+              <td class="text-center"><span id="promedioGlobal">97.0%</span></td>
+              <td><strong id="textoDesempeno">Desempeño Satisfactorio</strong></td>
+              <td class="text-center"><span id="badgeGlobal" class="badge badge-amarillo">Amarillo</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PREFIJO_GUARDADO = "bloqueraMC_financiera_";
+
+    function guardarValor(id) {
+      localStorage.setItem(PREFIJO_GUARDADO + id, document.getElementById(id).value);
+    }
+
+    function actualizarEstado(id, clase, texto) {
+      const badge = document.getElementById(id);
+      badge.className = "badge " + clase;
+      badge.innerText = texto;
+    }
+
+    function calcularPromedioGlobal() {
+      const v1 = parseFloat(document.getElementById('val1').value);
+      const v2 = parseFloat(document.getElementById('val2').value);
+      const v3 = parseFloat(document.getElementById('val3').value);
+
+      if (![v1, v2, v3].every(Number.isFinite) || v1 < 0 || v2 < 0 || v3 < 0) return;
+
+      const cumplimiento1 = v1 <= 5 ? 100 : (5 / v1) * 100;
+      const cumplimiento2 = v2 <= 150 ? 100 : (150 / v2) * 100;
+      const cumplimiento3 = v3 >= 25 ? 100 : (v3 / 25) * 100;
+      const promedio = (cumplimiento1 + cumplimiento2 + cumplimiento3) / 3;
+
+      document.getElementById('promedioGlobal').innerText = promedio.toFixed(1) + "%";
+
+      if (promedio >= 100) {
+        actualizarEstado('badgeGlobal', 'badge-verde', 'Verde');
+        document.getElementById('textoDesempeno').innerText = 'Desempeño Óptimo';
+      } else if (promedio >= 85) {
+        actualizarEstado('badgeGlobal', 'badge-amarillo', 'Amarillo');
+        document.getElementById('textoDesempeno').innerText = 'Desempeño Satisfactorio';
+      } else {
+        actualizarEstado('badgeGlobal', 'badge-rojo', 'Rojo');
+        document.getElementById('textoDesempeno').innerText = 'Requiere Mejora';
+      }
+    }
+
+    function evaluar1() {
+      const v = parseFloat(document.getElementById('val1').value);
+      if (!Number.isFinite(v) || v < 0) return;
+      if (v <= 5.0) actualizarEstado('badge1', 'badge-verde', 'Verde');
+      else if (v <= 6.5) actualizarEstado('badge1', 'badge-amarillo', 'Amarillo');
+      else actualizarEstado('badge1', 'badge-rojo', 'Rojo');
+      guardarValor('val1');
+      calcularPromedioGlobal();
+    }
+
+    function evaluar2() {
+      const v = parseFloat(document.getElementById('val2').value);
+      if (!Number.isFinite(v) || v < 0) return;
+      if (v <= 150) actualizarEstado('badge2', 'badge-verde', 'Verde');
+      else if (v <= 175) actualizarEstado('badge2', 'badge-amarillo', 'Amarillo');
+      else actualizarEstado('badge2', 'badge-rojo', 'Rojo');
+      guardarValor('val2');
+      calcularPromedioGlobal();
+    }
+
+    function evaluar3() {
+      const v = parseFloat(document.getElementById('val3').value);
+      if (!Number.isFinite(v) || v < 0) return;
+      if (v >= 25.0) actualizarEstado('badge3', 'badge-verde', 'Verde');
+      else if (v >= 22.0) actualizarEstado('badge3', 'badge-amarillo', 'Amarillo');
+      else actualizarEstado('badge3', 'badge-rojo', 'Rojo');
+      guardarValor('val3');
+      calcularPromedioGlobal();
+    }
+
+    function cargarValoresGuardados() {
+      ['val1', 'val2', 'val3'].forEach(id => {
+        const valorGuardado = localStorage.getItem(PREFIJO_GUARDADO + id);
+        if (valorGuardado !== null) document.getElementById(id).value = valorGuardado;
+      });
+      evaluar1();
+      evaluar2();
+      evaluar3();
+    }
+
+    cargarValoresGuardados();
+  </script>
+  <footer>Proyecto: Fábrica de Blocks "MC" — Cuadro de Mando Integral</footer>
+</body>
+</html>

@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloquera MC | Indicadores</title>
+  <style>
+    :root {
+      --green: #55b96b;
+      --green-dark: #2d8145;
+      --brown: #80695e;
+      --paper: #f2eee8;
+      --ink: #26332b;
+      --blue-border: #0070c0;
+      --green-border: #00b050;
+      --yellow-border: #ffc000;
+      --purple-border: #7030a0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+    }
+
+    header {
+      background: var(--brown);
+      color: #fff;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 45px;
+      height: 40px;
+      border: 2px solid white;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .brand b { font-size: 22px; letter-spacing: 1px; }
+    .brand small { display: block; font-size: 10px; letter-spacing: 2px; margin-top: 3px; }
+
+    .home-link {
+      color: #183b23;
+      background: var(--green);
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .home-link:hover { background: #46a15a; }
+
+    main {
+      max-width: 1120px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 12px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: 0 5px 20px #00000012;
+    }
+
+    h1 {
+      color: var(--green-dark);
+      margin-top: 0;
+      font-size: clamp(24px, 4vw, 36px);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .table-responsive { width: 100%; overflow-x: auto; }
+
+    .cmi-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .cmi-table th {
+      background: #0b1f33;
+      color: #ffffff;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      border: 1px solid #0b1f33;
+    }
+
+    .cmi-table td {
+      padding: 14px 12px;
+      border: 1px solid #e2e8f0;
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+
+    .btn-perspective {
+      display: block;
+      width: 100%;
+      padding: 12px 8px;
+      color: var(--ink);
+      font-weight: bold;
+      font-size: 15px;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-perspective:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    }
+
+    /* Botón interactivo de Estado (Pendiente) */
+    .btn-status-pending {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f0f3f6;
+      color: #555;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 1.5px solid #cbd5e1;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-status-pending:hover {
+      background: var(--green-dark);
+      color: white;
+      border-color: var(--green-dark);
+      transform: scale(1.05);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #94a3b8;
+      border-radius: 50%;
+    }
+    .btn-status-pending:hover .status-dot {
+      background-color: #ffffff;
+    }
+
+    /* Colores por fila */
+    .row-financiera { border-left: 6px solid var(--blue-border); }
+    .row-financiera .btn-perspective { background-color: #eaf2f8; border: 1.5px solid var(--blue-border); color: #0b4f8a; }
+
+    .row-clientes { border-left: 6px solid var(--green-border); }
+    .row-clientes .btn-perspective { background-color: #eafaf1; border: 1.5px solid var(--green-border); color: #1e7e34; }
+
+    .row-procesos { border-left: 6px solid var(--yellow-border); }
+    .row-procesos .btn-perspective { background-color: #fef9e7; border: 1.5px solid var(--yellow-border); color: #b78103; }
+
+    .row-aprendizaje { border-left: 6px solid var(--purple-border); }
+    .row-aprendizaje .btn-perspective { background-color: #f4ecf7; border: 1.5px solid var(--purple-border); color: #5b2c6f; }
+
+    .text-center { text-align: center; }
+
+    footer { text-align: center; color: #777; font-size: 12px; padding: 20px; }
+
+    @media (max-width: 768px) {
+      .cmi-table th, .cmi-table td { padding: 10px 8px; font-size: 12px; }
+      .btn-perspective { font-size: 13px; padding: 10px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <span class="mark">MC</span>
+      <span>
+        <b>BLOQUERA MC</b>
+        <small>CALIDAD QUE CONSTRUYE</small>
+      </span>
+    </a>
+    <a class="home-link" href="index.html">🧱 Regresar</a>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h1>Cuadro de Indicadores del Área de Producción (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- KPI del área de producción -->
+            <tr>
+              <td><center>1</center></td>
+              <td>Volumen de producción</td>
+              <td>Medir la cantidad de blocks fabricados por tipo para controlar el volumen producido.</td>
+              <td>Σ piezas moldeadas en el periodo (por tipo: ligero y pesado)</td>
+              <td><center>Diaria</center></td>
+              <td><center>Supervisor de producción</center></td>
+              <td><center>Bitácora de producción por lote</center></td>
+            </tr>
+
+             <tr>
+              <td><center>2</center></td>
+              <td>Cumplimiento del plan de producción</td>
+              <td>Asegurar que la producción real alcance la cantidad programada.</td>
+              <td>(Piezas producidas ÷ Piezas programadas) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de producción</center></td>
+              <td><center>Programa de producción y bitácora de producción</center></td>
+            </tr>
+
+               <tr>
+              <td><center>3</center></td>
+              <td>Productividad de la mano de obra</td>
+              <td>Incrementar la cantidad de piezas buenas producidas por hora-hombre.</td>
+              <td>Piezas buenas ÷ Horas-hombre trabajadas</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de producción</center></td>
+              <td><center>Bitácora de producción y control de asistencia </center></td>
+            </tr>
+   
+            <tr>
+              <td><center>4</center></td>
+              <td>Rendimiento de la bloquera</td>
+              <td>Mejorar el rendimiento de la bloquera durante sus horas de operación.</td>
+              <td>Piezas producidas ÷ Horas de operación de la bloquera</td>
+              <td><center>Diaria</center></td>
+              <td><center>Operador de la bloquera</center></td>
+              <td><center>Bitácora de producción y de horas de operación</center></td>
+            </tr>
+
+
+            <tr>
+              <td><center>5</center></td>
+              <td>Efectividad global del equipo (OEE) de la bloquera </td>
+              <td>Evaluar la eficiencia global de la bloquera en disponibilidad, rendimiento y calidad.</td>
+              <td>Disponibilidad × Rendimiento × Calidad, donde Disponibilidad = tiempo operado ÷ tiempo programado; Rendimiento = producción real ÷ producción teórica en el tiempo operado; Calidad = piezas buenas ÷ piezas producidas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de producción</center></td>
+              <td><center>Bitácoras de producción y de paros</center></td>
+            </tr>
+
+            <tr>
+              <td><center>6</center></td>
+              <td>Cumplimiento del plan de producción</td>
+              <td>Asegurar el cumplimiento semanal del programa de producción.</td>
+              <td>(Piezas producidas ÷ Piezas programadas) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de producción</center></td>
+              <td><center>Programa de producción y bitácora de producción</center></td>
+            </tr>
+
+            <tr>
+              <td><center>7</center></td>
+              <td>Tiempo promedio por lote</td>
+              <td>Reducir el tiempo promedio requerido para completar cada lote.</td>
+              <td>Σ (hora de fin de moldeo − hora de inicio de dosificación) ÷ Número de lotes</td>
+              <td><center>Semanal</center></td>
+              <td><center>Supervisor de producción</center></td>
+              <td><center>Registro de dosificación y desperdicio </center></td>
+            </tr>
+
+               <tr>
+              <td><center>8</center></td>
+              <td>Utilización de la capacidad instalada</td>
+              <td>Aprovechar la capacidad instalada de la planta.</td>
+              <td>(Producción real ÷ Capacidad máxima teórica definida por la empresa) × 100 </td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de producción</center></td>
+              <td><center>Bitácora de producción y ficha técnica de la bloquera</center></td>
+            </tr>
+
+
+           
+
+          </tbody>
+        </table>
+      </div><br>
+      <br>
+         <h1>Cuadro de Indicadores del Área de Calidad (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- KPI del área de calidad -->
+            <tr>
+              <td><center>9</center></td>
+              <td>Porcentaje de piezas defectuosas</td>
+              <td>Reducir la proporción de piezas rechazadas y prevenir defectos.</td>
+              <td>(Piezas rechazadas ÷ Piezas producidas) × 100</td>
+              <td><center>Por lote (resumen semanal)</center></td>
+              <td><center>Inspector de calidad</center></td>
+              <td><center>Hoja de inspección por lote</center></td>
+            </tr>
+     
+             <tr>
+              <td><center>10</center></td>
+              <td>Cumplimiento dimensional</td>
+              <td>Garantizar que los blocks cumplan las dimensiones nominales de 12 × 20 × 40 cm.</td>
+              <td>(Piezas dentro de la tolerancia, con medidas nominales de 12 × 20 × 40 cm ÷ Piezas medidas) × 100</td>
+              <td><center>Por lote (resumen semanal) </center></td>
+              <td><center>Inspector de calidad</center></td>
+              <td><center>Hoja de inspección por lote</center></td>
+            </tr>
+    
+               <tr>
+              <td><center>11</center></td>
+              <td>Cumplimiento de resistencia a la compresión</td>
+              <td>Asegurar que los lotes cumplan la resistencia mínima a la compresión establecida.</td>
+              <td>(Lotes ensayados que cumplen la resistencia mínima establecida ÷ Lotes ensayados) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de calidad</center></td>
+              <td><center>Reporte de ensayos de resistencia</center></td>
+            </tr>
+   
+            <tr>
+              <td><center>12</center></td>
+              <td>Resistencia promedio a la compresión</td>
+              <td>Verificar que la resistencia promedio cumpla los requisitos por tipo de block.</td>
+              <td>Σ resistencias de las muestras ÷ Número de muestras (por tipo de block)</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de calidad</center></td>
+              <td><center>Reporte de ensayos de resistencia</center></td>
+            </tr>
+
+    
+            <tr>
+              <td><center>13</center></td>
+              <td>Coeficiente de variación de la resistencia</td>
+              <td>Controlar la variabilidad de la resistencia entre las muestras.</td>
+              <td>(Desviación estándar ÷ Resistencia promedio) × 100</td>
+              <td><center>Trimestral</center></td>
+              <td><center>Jefe de calidad</center></td>
+              <td><center>Reporte de ensayos de resistencia</center></td>
+            </tr>
+         
+            <tr>
+              <td><center>14</center></td>
+              <td>Lotes aprobados a la primera</td>
+              <td>Aumentar los lotes aprobados desde la primera inspección.</td>
+              <td>(Lotes aprobados en la primera inspección ÷ Lotes inspeccionados) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de calidad</center></td>
+              <td><center>Hoja de inspección por lote</center></td>
+            </tr>
+    
+            <tr>
+              <td><center>15</center></td>
+              <td>Apego a la dosificación</td>
+              <td>Asegurar que la dosificación de materiales respete la receta y sus tolerancias.</td>
+              <td>(Lotes con dosificación dentro de la tolerancia de la receta ÷ Lotes producidos) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de calidad</center></td>
+              <td><center>Registro de dosificación y desperdicio</center></td>
+            </tr> 
+
+          </tbody>
+        </table>
+         <br>
+         <h1>Cuadro de Indicadores del Área de Mantenimiento (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- KPI del área de mantenimiento -->
+            <tr>
+              <td><center>16</center></td>
+              <td>Disponibilidad del equipo</td>
+              <td>Maximizar el tiempo disponible de operación de los equipos.</td>
+              <td>((Tiempo programado − Tiempo de paro) ÷ Semanal Tiempo programado) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de mantenimiento</center></td>
+              <td><center>Bitácora de paros y programa de producción</center></td>
+            </tr>
+         
+             <tr>
+              <td><center>17</center></td>
+              <td>Tiempo medio entre fallas (MTBF)</td>
+              <td>Incrementar el tiempo promedio de operación entre fallas.</td>
+              <td>Tiempo total de operación ÷ Número de fallas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de mantenimiento </center></td>
+              <td><center>Bitácora de paros y de horas de operación</center></td>
+            </tr>
+    
+               <tr>
+              <td><center>18</center></td>
+              <td>Tiempo medio de reparación (MTTR) </td>
+              <td>Reducir el tiempo necesario para reparar los equipos.</td>
+              <td>Tiempo total de reparación ÷ Número de reparaciones </td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de mantenimiento </center></td>
+              <td><center></center></td>
+            </tr>
+   
+            <tr>
+              <td><center>19</center></td>
+              <td>Cumplimiento del mantenimiento preventivo</td>
+              <td>Asegurar la ejecución de las actividades de mantenimiento preventivo programadas.</td>
+              <td>(Actividades preventivas realizadas ÷ Actividades preventivas programadas) × 100 </td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de mantenimiento </center></td>
+              <td><center>Programa de mantenimiento y órdenes de trabajo </center></td>
+            </tr>
+
+    
+            <tr>
+              <td><center>20</center></td>
+              <td>Paros no programados </td>
+              <td>Disminuir las horas de paro no programado de los equipos.</td>
+              <td>(Horas de paro no programado ÷ Horas programadas de operación) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de mantenimiento </center></td>
+              <td><center>Bitácora de paros</center></td>
+            </tr>
+         
+            <tr>
+              <td><center>21</center></td>
+              <td>Proporción de mantenimiento correctivo </td>
+              <td>Reducir la proporción de trabajos de mantenimiento correctivo.</td>
+              <td>(Órdenes de trabajo correctivas ÷ Total de órdenes de trabajo) × 100 </td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de mantenimiento </center></td>
+              <td><center>Órdenes de trabajo de mantenimiento </center></td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <br>
+         <h1>Cuadro de Indicadores del Área de Inventarios (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+    
+            <!-- KPI del área de inventarios -->
+            <tr>
+              <td><center>22</center></td>
+              <td>Exactitud del inventario</td>
+              <td>Mantener concordancia entre las existencias físicas y los registros del inventario.</td>
+              <td>(Artículos cuyo conteo físico coincide con el registro ÷ Artículos contados) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Encargado de almacén</center></td>
+              <td><center>Conteo físico y kardex de almacén</center></td>
+            </tr>
+          
+             <tr>
+              <td><center>23</center></td>
+              <td>Rotación de producto terminado</td>
+              <td>Mantener una rotación adecuada del producto terminado.</td>
+              <td>Piezas vendidas en el periodo ÷ Inventario promedio de piezas terminadas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Encargado de almacén</center></td>
+              <td><center>Kardex de producto terminado y registro de ventas</center></td>
+            </tr>
+        
+               <tr>
+              <td><center>24</center></td>
+              <td>Días de cobertura de materia prima</td>
+              <td>Asegurar cobertura suficiente de materias primas para la continuidad productiva.</td>
+              <td>Existencia de materia prima ÷ Consumo diario promedio (por cemento, arenilla y tepojal)</td>
+              <td><center>Semanal</center></td>
+              <td><center>Encargado de almacén</center></td>
+              <td><center>Kardex de materias primas y registro de dosificación</center></td>
+            </tr>
+        
+            <tr>
+              <td><center>25</center></td>
+              <td>Faltantes de materia prima</td>
+              <td>Evitar faltantes de materia prima que interrumpan la producción.</td>
+              <td>(Días con faltante que afectan la producción ÷ Días laborables) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Encargado de almacén</center></td>
+              <td><center>Kardex y bitácora de producción</center></td>
+            </tr>
+
+         
+            <tr>
+              <td><center>26</center></td>
+              <td>Merma en almacén</td>
+              <td>Reducir pérdidas y daños de materiales almacenados.</td>
+              <td>(Material dañado o perdido ÷ Material recibido) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Encargado de almacén</center></td>
+              <td><center>Kardex y reporte de mermas</center></td>
+            </tr>
+             
+            <tr>
+              <td><center>27</center></td>
+              <td>Cumplimiento de entregas de proveedores</td>
+              <td>Asegurar que los proveedores entreguen pedidos completos y a tiempo.</td>
+              <td>(Entregas completas y a tiempo ÷ Entregas recibidas) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Encargado de compras</center></td>
+              <td><center>Órdenes de compra y notas de remisión</center></td>
+            </tr>
+          </tbody>
+        </table>
+
+         <h1>Cuadro de Indicadores del Área de Logística (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+    
+            <!-- KPI del área de logística -->
+            <tr>
+              <td><center>28</center></td>
+              <td>Entregas a tiempo</td>
+              <td>Incrementar el porcentaje de entregas realizadas en la fecha comprometida.</td>
+              <td>(Entregas realizadas en la fecha comprometida ÷ Entregas totales) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de logística</center></td>
+              <td><center>Pedidos y remisiones de entrega</center></td>
+            </tr>
+              
+             <tr>
+              <td><center>29</center></td>
+              <td>Pedidos completos</td>
+              <td>Garantizar que los pedidos se entreguen completos conforme a lo solicitado.</td>
+              <td>(Piezas entregadas ÷ Piezas solicitadas) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de logística</center></td>
+              <td><center>Pedidos y remisiones de entrega</center></td>
+            </tr>
+    
+               <tr>
+              <td><center>30</center></td>
+              <td>Costo de transporte por pieza</td>
+              <td>Controlar y optimizar el costo de transporte por pieza entregada.</td>
+              <td>Costo total de transporte ÷ Piezas entregadas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de logística</center></td>
+              <td><center>Registros de viajes, combustible y mantenimiento vehicular</center></td>
+            </tr>
+       
+            <tr>
+              <td><center>31</center></td>
+              <td>Aprovechamiento de la capacidad de carga</td>
+              <td>Aprovechar la capacidad máxima de carga de los vehículos.</td>
+              <td>(Piezas cargadas por viaje ÷ Capacidad máxima de carga del vehículo) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de logística</center></td>
+              <td><center>Hoja de ruta y registro de carga</center></td>
+            </tr>
+
+        
+            <tr>
+              <td><center>32</center></td>
+              <td>Piezas dañadas en la entrega</td>
+              <td>Reducir los daños de blocks durante el transporte y la descarga.</td>
+              <td>(Piezas dañadas en transporte o descarga ÷ Piezas entregadas) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Jefe de logística</center></td>
+              <td><center>Remisiones y reportes de daño</center></td>
+            </tr>
+
+          </tbody>
+        </table>
+        <h1>Cuadro de Indicadores del Área de Ventas (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+    
+            <!-- KPI del área de ventas -->
+            <tr>
+              <td><center>33</center></td>
+              <td>Volumen de ventas</td>
+              <td>Incrementar el volumen de blocks vendidos por tipo de producto.</td>
+              <td>Σ piezas vendidas en el periodo (por tipo: ligero y pesado)</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de ventas</center></td>
+              <td><center>Registro de ventas y notas de venta</center></td>
+            </tr>
+          
+             <tr>
+              <td><center>34</center></td>
+              <td>Cumplimiento de la meta de ventas</td>
+              <td>Alcanzar o superar la meta de ventas establecida.</td>
+              <td>(Ventas reales ÷ Meta de ventas) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de ventas</center></td>
+              <td><center>Registro de ventas y plan de ventas</center></td>
+            </tr>
+         
+               <tr>
+              <td><center>35</center></td>
+              <td>Participación por tipo de producto</td>
+              <td>Conocer y gestionar la participación de cada tipo de block en las ventas.</td>
+              <td>(Piezas vendidas de un tipo ÷ Total de piezas vendidas) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de ventas</center></td>
+              <td><center>Registro de ventas</center></td>
+            </tr>
+        
+            <tr>
+              <td><center>36</center></td>
+              <td>Conversión de cotizaciones</td>
+              <td>Incrementar la conversión de cotizaciones en pedidos confirmados.</td>
+              <td>(Cotizaciones convertidas en pedido ÷ Cotizaciones emitidas) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Jefe de ventas</center></td>
+              <td><center>Registro de cotizaciones y pedidos</center></td>
+            </tr>
+
+      
+            <tr>
+              <td><center>37</center></td>
+              <td>Días promedio de cobro</td>
+              <td>Reducir el tiempo promedio de recuperación de las cuentas por cobrar.</td>
+              <td>(Cuentas por cobrar ÷ Ventas a crédito del periodo) × Días del periodo</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de cobranza</center></td>
+              <td><center>Registro de cuentas por cobrar y notas de venta</center></td>
+            </tr>
+         
+          </tbody>
+        </table>
+        <h1>Cuadro de Indicadores del Área de Servicio al Cliente (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+   
+            <!-- KPI del área de servicio al cliente -->
+            <tr>
+              <td><center>38</center></td>
+              <td>Satisfacción del cliente</td>
+              <td>Mejorar la satisfacción general de los clientes.</td>
+              <td>Promedio de las calificaciones de la encuesta, en la escala definida por la empresa</td>
+              <td><center>Trimestral</center></td>
+              <td><center>Responsable de atención a clientes</center></td>
+              <td><center>Encuesta de satisfacción</center></td>
+            </tr>
+         
+             <tr>
+              <td><center>39</center></td>
+              <td>Quejas por cada 1,000 piezas entregadas</td>
+              <td>Reducir la frecuencia de quejas en relación con las piezas entregadas.</td>
+              <td>(Número de quejas ÷ Piezas entregadas) × 1,000</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de atención a clientes</center></td>
+              <td><center>Registro de quejas y remisiones</center></td>
+            </tr>
+         
+               <tr>
+              <td><center>40</center></td>
+              <td>Tiempo de resolución de quejas</td>
+              <td>Agilizar la atención y resolución de las quejas de los clientes.</td>
+              <td>Σ (fecha de cierre − fecha de registro de la queja) ÷ Quejas cerradas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de atención a clientes</center></td>
+              <td><center>Registro de quejas</center></td>
+            </tr>
+        
+            <tr>
+              <td><center>41</center></td>
+              <td>Retención de clientes</td>
+              <td>Conservar a los clientes y fomentar nuevas compras.</td>
+              <td>(Clientes que compraron de nuevo ÷ Clientes del periodo anterior) × 100</td>
+              <td><center>Trimestral</center></td>
+              <td><center>Jefe de ventas</center></td>
+              <td><center>Registro de ventas y padrón de clientes</center></td>
+            </tr>
+
+          </tbody>
+        </table>
+        <h1>Cuadro de Indicadores del Área de Recursos Humanos (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+     
+            <!-- KPI del área de recursos humanos -->
+            <tr>
+              <td><center>42</center></td>
+              <td>Ausentismo</td>
+              <td>Reducir el ausentismo y las pérdidas de jornadas laborales.</td>
+              <td>(Días-persona perdidos por ausencia ÷ Díaspersona programados) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de recursos humanos</center></td>
+              <td><center>Control de asistencia</center></td>
+            </tr>
+          
+             <tr>
+              <td><center>43</center></td>
+              <td>Rotación de personal</td>
+              <td>Disminuir la rotación y conservar al personal.</td>
+              <td>(Bajas del periodo ÷ Plantilla promedio) × 100</td>
+              <td><center>Trimestral</center></td>
+              <td><center>Responsable de recursos humanos</center></td>
+              <td><center>Registro de altas y bajas</center></td>
+            </tr>
+         
+               <tr>
+              <td><center>44</center></td>
+              <td>Cumplimiento del programa de capacitación</td>
+              <td>Asegurar que se imparta la capacitación programada al personal.</td>
+              <td>(Horas de capacitación impartidas ÷ Horas programadas) × 100</td>
+              <td><center>Trimestral</center></td>
+              <td><center>Responsable de recursos humanos</center></td>
+              <td><center>Programa y listas de asistencia a capacitación</center></td>
+            </tr>
+       
+            <tr>
+              <td><center>45</center></td>
+              <td>Horas extra</td>
+              <td>Controlar las horas extra y prevenir cargas excesivas de trabajo.</td>
+              <td>(Horas extra trabajadas ÷ Horas ordinarias trabajadas) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de recursos humanos</center></td>
+              <td><center>Control de asistencia y nómina</center></td>
+            </tr>
+     
+    
+            <tr>
+              <td><center>46</center></td>
+              <td>Satisfacción del personal</td>
+              <td>Mejorar el clima laboral y la satisfacción del personal.</td>
+              <td>Promedio de las calificaciones de la encuesta de clima laboral</td>
+              <td><center>Semestral</center></td>
+              <td><center>Responsable de recursos humanos</center></td>
+              <td><center>Encuesta de clima laboral</center></td>
+            </tr>
+
+          </tbody>
+        </table>
+
+         <h1>Cuadro de Indicadores del Área de Seguridad (KPI)</h1>
+
+      <div class="table-responsive">
+        <table class="cmi-table">
+          <thead>
+            <tr>
+              <th style="width: 0%;">No.</th>
+              <th style="width: 26%;">INDICADOR CLAVE (KPI)</th>
+              <th style="width: 28%;">OBJETIVO</th>
+              <th style="width: 24%;">FÓRMULA</th>
+              <th style="width: 10%;">FRECUENCIA</th>
+              <th style="width: 14%;">RESPONSABLE</th>
+              <th style="width: 10%;">REGISTRO</th>
+            </tr>
+          </thead>
+          <tbody>
+     
+            <!-- KPI del área de recursos humanos -->
+            <tr>
+              <td><center>47</center></td>
+              <td>Índice de frecuencia de accidentes</td>
+              <td>Reducir la frecuencia de accidentes laborales con incapacidad.</td>
+              <td>(Número de accidentes con incapacidad × 1,000,000) ÷ Horas-hombre trabajadas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de seguridad e higiene</center></td>
+              <td><center>Registro de accidentes y control de asistencia</center></td>
+            </tr>
+          
+             <tr>
+              <td><center>48</center></td>
+              <td>Índice de gravedad</td>
+              <td>Disminuir la gravedad de los accidentes y los días perdidos.</td>
+              <td>(Días perdidos por incapacidad × 1,000) ÷ Horashombre trabajadas</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de seguridad e higiene</center></td>
+              <td><center>Registro de accidentes e incapacidades</center></td>
+            </tr>
+         
+               <tr>
+              <td><center>49</center></td>
+              <td>Uso de equipo de protección personal</td>
+              <td>Asegurar el uso correcto y completo del equipo de protección personal.</td>
+              <td>(Observaciones con equipo completo ÷ Observaciones realizadas) × 100</td>
+              <td><center>Semanal</center></td>
+              <td><center>Responsable de seguridad e higiene</center></td>
+              <td><center>Lista de verificación de inspección</center></td>
+            </tr>
+        
+            <tr>
+              <td><center>50</center></td>
+              <td>Cierre de condiciones inseguras</td>
+              <td>Corregir oportunamente las condiciones inseguras detectadas.</td>
+              <td>(Condiciones inseguras corregidas ÷ Condiciones inseguras detectadas) × 100</td>
+              <td><center>Mensual</center></td>
+              <td><center>Responsable de seguridad e higiene</center></td>
+              <td><center>Reporte de condiciones inseguras y bitácora de acciones</center></td>
+            </tr>
+          </tbody>
+        </table>
+    </section>
+  
+  </main>
+
+        <div style="text-align: center; margin: 24px 0;">
+          <a class="home-link" href="index.html">🧱 Regresar</a>
+        </div>
+
+  <footer>
+    Bloquera MC · Cuadro de Mando Integral (CMI) · Sitio académico
+  </footer>
+  
+</body>
+</html>

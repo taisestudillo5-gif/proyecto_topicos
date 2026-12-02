@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloquera MC | Menú principal</title>
+<style>
+:root{--verde:#54b96b;--verde2:#2f914c;--fondo:#eee9e2;--cafe:#80695e;--azul:#dcecf0;--tinta:#26332b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#e8e5df;color:var(--tinta)}
+header{background:var(--cafe);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}.logo-icon{width:48px;height:42px;border:3px solid white;border-radius:5px;display:grid;place-items:center;font-weight:bold;font-size:19px}
+.logo h1{margin:0;font-size:25px;letter-spacing:1px}.logo small{display:block;font-size:11px;letter-spacing:2px;margin-top:3px}
+header .sub{font-size:13px;opacity:.9}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.panel{background:#a58e82;border-radius:10px;padding:24px;box-shadow:0 5px 18px #0002}
+.hero{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:18px;align-items:center}
+.menu-col{display:grid;gap:12px}
+.menu-btn{border:2px solid #287c40;background:var(--verde);color:#16351e;padding:15px 9px;border-radius:5px;font-weight:700;font-size:15px;cursor:pointer;min-height:55px;transition:.2s}
+.menu-btn:hover,.menu-btn.active{background:#b5e5bd;transform:translateY(-2px);box-shadow:0 3px 8px #0002}
+.menu-btn.secondary{background:#72c47d}
+.brand-card{background:var(--azul);border:7px solid #d4e5e8;border-radius:6px;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
+.brand-card .brick{font-size:65px;line-height:1}
+.brand-card h2{font-size:clamp(34px,5vw,64px);margin:10px 0 5px;color:#354b40;letter-spacing:2px}
+.brand-card p{margin:0;font-size:14px;color:#52645a}
+.section-title{text-align:center;color:#fff;margin:0 0 16px;font-size:18px}
+.graphs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:20px}
+.graphs .menu-btn{min-height:66px;font-size:13px}
+.content{margin-top:18px;background:#fff;border-radius:10px;padding:25px;box-shadow:0 4px 15px #0001;min-height:190px}
+.content h2{margin-top:0;color:#2f7944}.content p{line-height:1.6}.content ul{line-height:1.8}
+.tag{display:inline-block;background:#e4f4e7;color:#286d3a;border-radius:20px;padding:5px 10px;margin:4px;font-size:12px}
+footer{text-align:center;color:#6e6e6e;font-size:12px;padding:20px}
+@media(max-width:850px){.hero{grid-template-columns:1fr 1.4fr}.hero .right{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.graphs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.hero{grid-template-columns:1fr}.hero .right{grid-template-columns:repeat(2,1fr)}.brand-card{min-height:190px}.graphs{grid-template-columns:repeat(2,1fr)}.menu-btn{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="logo-icon">MC</div><div><h1>BLOQUERA MC</h1><small>CALIDAD QUE CONSTRUYE</small></div></div>
+  <div class="sub">Sistema de gestión y control de la empresa</div>
+</header>
+<main>
+  <section class="panel">
+    <div class="hero">
+      <nav class="menu-col left" aria-label="Información institucional">
+        <button class="menu-btn" data-section="mision">MISIÓN</button>
+        <button class="menu-btn" data-section="vision">VISIÓN</button>
+        <button class="menu-btn" data-section="valores">VALORES</button>
+        <button class="menu-btn" data-section="cmi">CMI</button>
+      </nav>
+      <div class="brand-card">
+        <div class="brick">🧱</div>
+        <h2>BLOQUERA MC</h2>
+        <p>Soluciones de concreto para construir con confianza</p>
+      </div>
+      <nav class="menu-col right" aria-label="Herramientas de calidad">
+        <button class="menu-btn" data-section="diagrama_afinidad">DIAGRAMA AFINIDAD</button>
+        <button class="menu-btn" data-section="foda">FODA / CAME</button>
+        <button class="menu-btn" data-section="mapa">MAPA ESTRATÉGICO</button>
+        <button class="menu-btn" data-section="amef">AMEF</button>
+  
+      </nav>
+    </div>
+    
+  </section>
+
+  <section class="content" id="contenido" aria-live="polite">
+    <h2>Bienvenido a Blocks MC</h2>
+    <p>Selecciona cualquiera de las opciones del menú para consultar la información de la empresa.</p>
+    <span class="tag">Block pesado</span><span class="tag">Block ligero gris</span><span class="tag">Tabique 12 × 20 × 40 cm</span><span class="tag">Postes de concreto</span><span class="tag">Lápidas funerarias</span>
+  </section>
+</main>
+<footer>Bloquera MC · Menú principal · Información de uso académico</footer>
+<script>
+const secciones={
+mision:["Misión","Fabricar y comercializar productos de concreto que cumplan con las necesidades de construcción de los clientes, ofreciendo resistencia, calidad y medidas adecuadas mediante procesos responsables y eficientes."],
+vision:["Visión","Ser una empresa reconocida en la región por la calidad de sus blocks, tabiques y productos de concreto, fortaleciendo continuamente sus procesos, atención al cliente y capacidad de producción."],
+valores:["Valores","Calidad · Responsabilidad · Honestidad · Trabajo en equipo · Compromiso · Seguridad · Servicio al cliente."],
+cmi:["Cuadro de Mando Integral (CMI)","El CMI permite dar seguimiento al desempeño de Bloquera MC desde cuatro perspectivas: financiera, clientes, procesos internos y aprendizaje y crecimiento. Sus indicadores pueden incluir costos por pieza, entregas a tiempo, porcentaje de producto no conforme y capacitación del personal."],
+ishikawa:["Diagrama de Ishikawa","Herramienta para identificar las posibles causas de un problema de calidad o producción. En Bloquera MC puede analizarse, por ejemplo, la aparición de blocks quebrados o con dimensiones fuera de especificación, considerando mano de obra, maquinaria, materiales, métodos, medición y medio ambiente."],
+foda:["Análisis FODA / CAME","Fortalezas: experiencia en la fabricación de productos de concreto y variedad de productos. Oportunidades: demanda de materiales para construcción y posibilidad de ampliar clientes. Debilidades: áreas de mejora en control de inventarios y estandarización. Amenazas: competencia y variación en el precio de los insumos. El análisis CAME ayuda a corregir, afrontar, mantener y explotar estos factores."],
+mapa:["Mapa estratégico","Representa los objetivos de Bloquera MC y la relación entre ellos: capacitar al personal y mejorar recursos; estandarizar y controlar la producción; entregar productos confiables y mejorar la satisfacción del cliente; y lograr crecimiento y rentabilidad."],
+amef:["AMEF","El Análisis de Modos y Efectos de Falla permite anticipar riesgos del proceso. Ejemplos para revisar: mezcla con proporciones incorrectas, compactación insuficiente, curado inadecuado, dimensiones incorrectas o daños durante el almacenamiento. Se deben asignar severidad, ocurrencia y detección con datos reales."],
+cinco:["5S","Clasificar, ordenar, limpiar, estandarizar y mantener la disciplina. Su aplicación ayuda a conservar organizadas las materias primas, herramientas, moldes, equipos y áreas de trabajo."],
+kanban:["Kanban","Sistema visual para controlar el flujo de materiales y producción. Puede utilizarse con tarjetas o tableros para identificar inventario disponible, materiales por reponer, órdenes en proceso y producto terminado."],
+general:["Gráfica general","Espacio para concentrar los principales indicadores de Bloquera MC, como producción total, piezas defectuosas, consumo de materia prima, entregas y costos. Agrega datos reales para construir la gráfica."],
+produccion:["Gráfica de producción","Permite comparar la cantidad de blocks pesados, blocks ligeros, tabiques, postes y lápidas fabricados por día, semana o mes."],
+materia:["Gráfica de materia prima","Da seguimiento al consumo y existencias de cemento, arena, grava, agua y otros insumos utilizados en la fabricación."],
+mantenimiento:["Gráfica de mantenimiento","Registra mantenimientos preventivos y correctivos, fallas de maquinaria, tiempos de paro y cumplimiento del programa de mantenimiento."],
+calidad:["Gráfica de calidad","Muestra piezas rechazadas, defectos detectados, retrabajos y porcentaje de producto conforme por periodo."],
+control:["Gráfica de control","Permite observar la variación de una característica del producto o del proceso a través del tiempo. Los límites de control deben calcularse con mediciones reales."]
+};
+const botones=document.querySelectorAll(".menu-btn");
+const panel=document.getElementById("contenido");
+botones.forEach(b=>b.addEventListener("click",()=>{
+ const item=secciones[b.dataset.section]; if(!item)return;
+ botones.forEach(x=>x.classList.remove("active")); b.classList.add("active");
+ panel.innerHTML=`<h2>${item[0]}</h2><p>${item[1]}</p><p><strong>Nota:</strong> El contenido es una propuesta inicial para Bloquera MC y puede modificarse de acuerdo con la información real de la empresa.</p>`;
+ panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}));
+</script>
+</body>
+</html>
